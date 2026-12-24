@@ -18,7 +18,7 @@ Based on Mailspring 2.0's built-in **Nightfall** theme, recolored with the Tokyo
 
 1. Clone or download this repository.
    ```sh
-   git clone <repository-url> mailspring-tokyonight
+   git clone https://github.com/dennybaa/mailspring-tokyonight.git
    ```
 2. Open Mailspring and click the hamburger menu in the top-right.
 3. Choose **Install Theme...** and select the `mailspring-tokyonight` folder.
