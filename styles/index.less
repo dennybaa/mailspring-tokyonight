@@ -1,0 +1,106 @@
+@import 'ui-variables';
+@import 'sky-frame';
+@import 'sky-icons';
+@import 'sky-sidebar';
+@import 'sky-side-panel';
+@import 'sky-content';
+
+// The selected row stays dark, so its dark icons are inverted as in every other row.
+.thread-list .focused,
+.draft-list .focused,
+.thread-list.handler-split .list-item.selected {
+  .thread-icon:not(.thread-icon-unread):not(.thread-icon-star) {
+    filter: invert(100%);
+  }
+}
+
+.thread-list .list-item:not(.unread):not(.selected):not(.focused),
+.contact-list .list-item:not(.selected):not(.focused) {
+  color: #c0caf5;
+}
+
+.thread-list .list-item .draft-icon {
+  filter: brightness(1.6);
+}
+
+.activity-dashboard .activity-icon {
+  filter: brightness(1.9);
+}
+
+.views-home,
+mailspring-workspace .activity-dashboard {
+  background-color: @background-secondary;
+}
+
+.thread-list .list-item:not(.focused, .selected) .list-column-HoverActions .action {
+  filter: invert(100%);
+}
+
+// Linux window controls: replace the fixed PNG gumdrop sprites with Tokyo Night dots.
+@tn-glyph-close: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.6 3.6l4.8 4.8M8.4 3.6l-4.8 4.8' stroke='%2316161e' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+@tn-glyph-minimize: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6h6' stroke='%2316161e' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+@tn-glyph-maximize: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Crect x='3.4' y='3.4' width='5.2' height='5.2' rx='0.8' fill='none' stroke='%2316161e' stroke-width='1.4'/%3E%3C/svg%3E");
+
+body.platform-linux .toolbar-window-controls {
+  button {
+    position: relative;
+    width: 12px;
+    height: 12px;
+    margin: 4px;
+    background-image: none !important;
+    border-radius: 50%;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      opacity: 0;
+    }
+    &:active {
+      filter: brightness(0.82);
+    }
+    &:focus-visible::after {
+      opacity: 1;
+    }
+  }
+
+  .close,
+  .minimize,
+  .maximize {
+    background-color: fade(@text-color, 35%);
+  }
+  .close {
+    background-color: @hue-red;
+    &::after {
+      background-image: @tn-glyph-close;
+    }
+  }
+  .minimize {
+    background-color: @hue-amber;
+    &::after {
+      background-image: @tn-glyph-minimize;
+    }
+  }
+  .maximize {
+    background-color: @hue-green;
+    &::after {
+      background-image: @tn-glyph-maximize;
+    }
+  }
+  &:hover button::after {
+    opacity: 1;
+  }
+}
+
+body.platform-linux.is-blurred .toolbar-window-controls {
+  .close,
+  .minimize,
+  .maximize {
+    background-color: fade(@text-color, 30%);
+  }
+  button::after {
+    opacity: 0;
+  }
+}

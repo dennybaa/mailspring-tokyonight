@@ -1,0 +1,12 @@
+{
+  "name": "mailspring-tokyonight",
+  "title": "Tokyo Night",
+  "displayName": "Tokyo Night",
+  "theme": "ui",
+  "version": "1.0.0",
+  "description": "Tokyo Night theme for Mailspring 2.0, adapted from the built-in Nightfall theme",
+  "license": "GPL-3.0",
+  "engines": {
+    "mailspring": "*"
+  }
+}

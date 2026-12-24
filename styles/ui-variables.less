@@ -1,0 +1,264 @@
+@import 'base/ui-variables';
+
+@gray-base: #ffffff;
+@gray-darker: darken(@gray-base, 13.5%);
+@gray-dark: darken(@gray-base, 20%);
+@gray: darken(@gray-base, 33.5%);
+@gray-light: darken(@gray-base, 46.7%);
+@gray-lighter: darken(@gray-base, 92.5%);
+@white: #0a0a0a;
+
+@accent-primary: var(--system-accent, #58b660);
+// @accent-primary-dark falls through to base/ui-variables.less, which derives
+// it from @accent-primary via color-mix (10% darker). Override here only if
+// a different shade is desired for this theme.
+
+@background-primary: #161616;
+@background-off-primary: #161616;
+@background-secondary: #0b0b0b;
+@background-tertiary: #6d7987;
+
+@border-color-primary: lighten(@background-primary, 10%);
+@border-color-secondary: lighten(@background-secondary, 10%);
+@border-color-tertiary: lighten(@background-tertiary, 10%);
+@border-color-divider: @border-color-secondary;
+
+@text-color: #eee;
+@text-color-subtle: fadeout(@text-color, 20%);
+@text-color-very-subtle: fadeout(@text-color, 40%);
+@text-color-inverse: white;
+@text-color-inverse-subtle: fadeout(@text-color-inverse, 20%);
+@text-color-inverse-very-subtle: fadeout(@text-color-inverse, 50%);
+@text-color-heading: #fff;
+@component-active-bg: @text-color;
+
+@text-color-link: @accent-primary;
+@text-color-link-hover: @accent-primary-dark;
+@text-color-link-active: @accent-primary-dark;
+
+@btn-default-bg-color: lighten(@background-primary, 5%);
+@btn-border-color: fadeout(@text-color, 65%);
+// A black edge disappears against dark surfaces, so the edge is a light hairline and the drop
+// shadow is darker. Literal colours, since this theme swaps @white for near-black.
+@popover-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 6px 16px rgba(0, 0, 0, 0.5);
+@dropdown-default-bg-color: #404040;
+
+@input-bg: #222;
+@input-border: @border-color-divider;
+
+@list-bg: #262626;
+@list-border: #2c2c2c;
+@list-unread-bg: #222;
+@list-selected-color: @text-color-inverse;
+@list-focused-color: @text-color;
+
+@toolbar-background-color: #0b0b0b;
+@panel-background-color: #0b0b0b;
+// Context beside the content, so it recedes like the sidebar.
+@side-panel-bg: @source-list-inset-bg;
+
+// A white or @background-primary wash reads as a gray haze over dark content; dim it instead.
+@modal-backdrop-color: fade(#000, 55%);
+
+.thread-icon:not(.thread-icon-unread):not(.thread-icon-star) {
+  filter: invert(100%);
+}
+img.content-dark {
+  filter: invert(100%);
+}
+img.content-light {
+  filter: invert(100%);
+}
+
+.mail-label {
+  filter: contrast(110%) brightness(85%);
+}
+
+#message-list .message-item-wrap .message-item-white-wrap {
+  box-shadow: 0 0 0.5px rgba(255, 255, 255, 0.28), 0 1px 1.5px rgba(255, 255, 255, 0.08);
+}
+
+.thread-list .list-item:not(.unread):not(.selected):not(.focused),
+.contact-list .list-item:not(.selected):not(.focused) {
+  color: #aaa;
+}
+
+.thread-list .list-item.thread-list-reminder-item {
+  background-color: #312856;
+
+  &.unread {
+    background-color: #312856;
+    &:not(.focused):not(.selected) {
+      background-color: #312856;
+    }
+  }
+}
+
+.send-reminders-header {
+  color: #7d5bef;
+  background: #312856;
+  border-bottom: 1px solid #4d3b8a;
+}
+
+.sheet-toolbar {
+  box-shadow: none;
+  border-bottom: none;
+}
+.sheet-toolbar-container {
+  background: @panel-background-color;
+}
+body.is-blurred .sheet-toolbar-container {
+  background: #000;
+}
+// macOS keeps the flat toolbar color when the window is blurred.
+body.platform-darwin.is-blurred .sheet-toolbar-container {
+  background: @panel-background-color;
+}
+
+// With no thread or several threads selected, the column stays as dark as it is around a message.
+.column-MessageList {
+  background-color: @background-secondary;
+}
+
+// The sidebar's color, so its cards stand out.
+.views-home {
+  background-color: @source-list-inset-bg;
+}
+
+// The title and tabs take the sidebar's color, darker than the tab's content. Scoped to the app,
+// since a report shared to the web takes these styles with it and has no tabs.
+mailspring-workspace .activity-dashboard {
+  background-color: @source-list-inset-bg;
+
+  .activity-tab-panel {
+    background-color: @background-primary;
+  }
+}
+
+// The panel and the switcher above it share a background, so a line separates them.
+.column-MessageListSidebar {
+  background-color: @side-panel-bg;
+
+  .sidebar-panel-switcher {
+    margin-bottom: 8px;
+  }
+  .sidebar-panel-switcher ~ .sidebar-panel {
+    border-top: 1px solid @border-color-divider;
+  }
+}
+
+// Only the selected mailbox has a solid count, so a column of accounts doesn't compete with it.
+.outline-view .item:not(.selected) .item-count-box.alt-count {
+  color: @text-color-very-subtle;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px fade(@text-color, 22%);
+}
+
+// Unchecked boxes are white otherwise.
+input[type='checkbox'],
+input[type='radio'] {
+  color-scheme: dark;
+}
+
+// ============================
+//  Tokyo Night overrides (based on Nightfall)
+// ============================
+
+@sky-base: #16161e;
+@sky: linear-gradient(225deg, #2e3a7a 0%, fade(#2e3a7a, 0%) 45%),
+  linear-gradient(112deg, #16161e 0%, #1a1b26 28%, #1f2335 52%, #24283b 76%, #2f2b55 100%);
+
+@on-sky-text: #c0caf5;
+@on-sky-fill: fade(#7aa2f7, 10%);
+@on-sky-fill-hover: fade(#7aa2f7, 16%);
+@on-sky-fill-raised: fade(#7aa2f7, 18%);
+@on-sky-row-hover: fade(#7aa2f7, 8%);
+@on-sky-text-subtle: fade(@on-sky-text, 72%);
+@on-sky-line: fade(#7aa2f7, 16%);
+@on-sky-link: #7aa2f7;
+
+@toolbar-control-bg: fade(#1a1b26, 72%);
+@toolbar-control-bg-hover: fade(#1a1b26, 90%);
+@toolbar-control-bg-active: #1a1b26;
+@toolbar-control-text-subtle: fade(@on-sky-text, 70%);
+
+@compose-bg: #7aa2f7;
+@compose-bg-hover: #8cb3ff;
+@compose-text: #16161e;
+
+@hue-blue: #7aa2f7;
+@hue-sky: #7dcfff;
+@hue-teal: #73daca;
+@hue-green: #9ece6a;
+@hue-amber: #e0af68;
+@hue-orange: #ff9e64;
+@hue-red: #f7768e;
+@hue-pink: #f7768e;
+@hue-violet: #bb9af7;
+@hue-indigo: #9d7cd8;
+@hue-slate: #a9b1d6;
+@icon-fill-saturation: 48%;
+@icon-fill-lightness: 40%;
+
+@new-color: #f7768e;
+@new-color-text: #16161e;
+
+@accent-primary: #7aa2f7;
+@accent-primary-dark: #89b4ff;
+@btn-emphasis-bg-color: @accent-primary;
+@btn-emphasis-text-color: #0a0a0a;
+@event-fill: 30%;
+@open-tracking-color: @hue-violet;
+@link-tracking-color: @hue-pink;
+@text-color-link: #7aa2f7;
+@text-color-link-hover: #89b4ff;
+@text-color-link-active: #89b4ff;
+
+@background-primary: #1a1b26;
+@background-off-primary: #1a1b26;
+@background-secondary: #16161e;
+@background-tertiary: #565f89;
+@text-color: #c0caf5;
+@text-color-heading: #c0caf5;
+@border-color-primary: #2a2f45;
+@border-color-secondary: #24283b;
+@border-color-divider: #24283b;
+
+@dropdown-default-bg-color: #292e42;
+@input-bg: #1f2335;
+@list-bg: #1a1b26;
+@list-border: #24283b;
+@list-checkbox-border: #414868;
+@list-unread-bg: #1f2335;
+@list-hover-bg: #24283b;
+@list-focused-bg: #283457;
+@list-focused-color: #ffffff;
+@list-focused-border: #3d59a1;
+@list-selected-bg: #283457;
+@list-selected-border: #3d59a1;
+@selected-row-action-filter: invert(100%) brightness(300%);
+
+@toolbar-background-color: #16161e;
+@panel-background-color: #16161e;
+@source-list-inset-bg: @panel-background-color;
+@side-panel-bg: #24283b;
+
+@border-radius-base: 6px;
+@border-radius-large: 9px;
+
+.thread-list .list-item.thread-list-reminder-item {
+  background-color: #292e42;
+
+  &.unread {
+    background-color: #292e42;
+    &:not(.focused):not(.selected) {
+      background-color: #292e42;
+    }
+  }
+}
+
+.send-reminders-header {
+  color: @hue-violet;
+  background: #292e42;
+  border-bottom: 1px solid #414868;
+}
